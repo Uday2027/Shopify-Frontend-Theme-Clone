@@ -1,0 +1,1318 @@
+/* 1. Reset and Font - Changed * to body to fix YouTube icon */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Oswald', sans-serif;
+}
+
+/* 2. Sticky Header Logic */
+#main-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  color: white; /* Initial color on hero */
+}
+
+/* Scrolled state applied via JS */
+#main-header.scrolled {
+  background-color: white;
+  color: black;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* top strip inside header */
+.nav-top {
+  height: 40px;
+  width: 100%;
+  background-color: white; /* Transparent initially */
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+#main-header.scrolled .nav-top {
+  background-color: #ffffff; /* Light grey when scrolled */
+  color: black;
+}
+
+.nav-top p {
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+/* Main Navbar */
+.navbar .upper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.navbar .upper #center {
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: bolder;
+}
+
+.navbar .upper #right i {
+  margin-left: 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.navbar .lower {
+  padding-bottom: 15px;
+}
+
+.navbar .lower ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 30px;
+  font-size: 12px;
+  align-items: center;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-right: 20px;
+}
+
+.social-icons i {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.navbar .lower ul li {
+  position: relative;
+  cursor: pointer;
+  letter-spacing: 2px;
+}
+
+/* Underline Animation */
+.navbar .lower ul li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+
+.navbar .lower ul li:hover::after {
+  width: 80%;
+}
+
+/* Dropdown */
+.more-dropdown {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  background: rgba(0, 0, 0, 0.9);
+  padding: 10px 0;
+  min-width: 160px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(10px);
+  transition: all 0.3s ease;
+  list-style: none;
+}
+
+#main-header.scrolled .more-dropdown {
+  background: white;
+  border: 1px solid #ddd;
+}
+
+#more:hover .more-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.more-dropdown li {
+  padding: 10px 20px;
+  color: white !important;
+}
+
+#main-header.scrolled .more-dropdown li {
+  color: black !important;
+}
+
+/* 3. Hero Section */
+.hero-section {
+  position: relative;
+  background-image: url("https://dannysvintagewatches.com/cdn/shop/files/Audemars_Piguet_Bamboo_-_Blue_Diamond_Dial_1a.webp?v=1752785194&width=1400");
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px;
+  color: white;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  max-width: 500px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* .hero-btn {
+  padding: 15px 30px;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  background: white;
+  color: black;
+} */
+
+ .hero-btn {
+  padding: 15px 30px;
+  border: 1px solid white;
+  background: transparent; /* Keep transparent as base */
+  color: white;
+  cursor: pointer;
+  letter-spacing: 2px;
+  font-family: 'Oswald', sans-serif;
+  
+  /* Required for sliding effect */
+  position: relative;
+  z-index: 1;
+  overflow: hidden; 
+  transition: color 0.4s ease-in-out;
+}
+
+/* The Sliding Background Layer */
+.hero-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;           /* Slide starts from left */
+  width: 0;          /* Initial width is zero */
+  height: 100%;
+  background: white; /* Color that slides in */
+  z-index: -1;       /* Places it behind the text */
+  transition: width 0.4s ease-in-out;
+}
+
+/* Text color change on hover */
+.hero-btn:hover {
+  color: black;      /* Text becomes black as background turns white */
+}
+
+/* Slide the background to full width on hover */
+.hero-btn:hover::before {
+  width: 100%;
+}
+
+/* 4. Latest Collection Slider */
+.latest-collection {
+  padding: 50px 20px;
+  text-align: center;
+  background-color: #fff;
+}
+
+.latest-collection .header h5 {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #666;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.latest-collection .header h2 {
+  font-size: 28px;
+  letter-spacing: 5px;
+  font-weight: 700;
+  margin-bottom: 50px;
+  color: #1a2332; /* Deep Navy from image */
+}
+
+/* Slider Container */
+.slider-container {
+  position: relative;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.collection-wrapper {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Hide scrollbar Firefox */
+  padding-bottom: 20px;
+}
+
+.collection-wrapper::-webkit-scrollbar {
+  display: none; /* Hide scrollbar Chrome/Safari */
+}
+
+/* Card Styling */
+.card {
+  flex: 0 0 calc(25% - 12px); /* Shows 4 cards */
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .card { flex: 0 0 calc(50% - 10px); } /* 2 cards on tablet */
+}
+
+@media (max-width: 600px) {
+  .card { flex: 0 0 100%; } /* 1 card on mobile */
+}
+
+.card-image {
+  background-color: #f7f7f7;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card-info h3 {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.card-info p {
+  font-size: 11px;
+  color: #777;
+  letter-spacing: 1px;
+}
+
+/* Floating Arrow Navigation */
+/* Image Rotation on Hover */
+/* .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; 
+  transition: transform 0.5s ease-in-out;
+}
+
+.card:hover .card-image img {
+  transform: rotate(45deg) scale(0.8); 
+} */
+
+/* Slider Arrows Positioning */
+.slider-arrow {
+  position: absolute;
+  top: 40%;
+  width: 45px;
+  height: 45px;
+  background: #1a2332;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.slider-arrow.left {
+  left: -20px;
+  opacity: 0;         /* Hidden initially */
+  visibility: hidden;
+}
+
+.slider-arrow.right {
+  right: -20px;
+}
+
+/* Class to show the arrow via JS */
+.slider-arrow.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ensure the wrapper handles the scroll smoothly */
+.collection-wrapper {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-behavior: smooth; /* Enables smooth sliding */
+  scrollbar-width: none; 
+}
+
+/*card slider ends here*/
+
+/* .shop-now{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px;
+}
+
+.shop-now a{
+  text-decoration: none;
+  padding: 15px 25px;
+  border: 1px solid rgba(43, 53, 71, 1);
+  background: rgba(43, 53, 71, 1);
+  color: white;
+}
+.shop-now a:hover{
+  background: #ffffff;
+  color: rgba(43, 53, 71, 1);
+  transition: ease-in-out 0.3s;
+} */
+
+.shop-now {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px;
+}
+
+.shop-now a {
+  text-decoration: none;
+  padding: 15px 25px;
+  border: 1px solid rgba(43, 53, 71, 1);
+  background: rgba(43, 53, 71, 1); /* Initial background color */
+  color: white;
+  font-family: 'Oswald', sans-serif; /* Maintaining brand font */
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden; /* Clips the sliding background */
+  transition: color 0.4s ease-in-out;
+}
+
+/* The Sliding Layer */
+.shop-now a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;           /* Change to 'right: 0' for a right-to-left transition */
+  width: 0;          /* Start with no width */
+  height: 100%;
+  background: #ffffff;
+  z-index: -1;       /* Places background behind the text */
+  transition: width 0.4s ease-in-out;
+}
+
+.shop-now a:hover {
+  color: rgba(43, 53, 71, 1); /* Text turns navy when background turns white */
+}
+
+/* On hover, the white layer expands to full width */
+.shop-now a:hover::before {
+  width: 100%;
+}
+
+/* info section  */
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 60px 40px;
+  background-color: #fff;
+}
+
+.info-card {
+  position: relative;
+  min-height: 500px;
+  overflow: hidden; /* Important: clips the zooming image */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Pushes content to the bottom */
+  text-align: center;
+}
+
+/* Background Image Layer */
+.card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s ease-out; /* Smooth zoom transition */
+  z-index: 1;
+}
+
+/* Dark Overlay */
+.info-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Zoom Effect on Hover */
+.info-card:hover .card-bg {
+  transform: scale(1.1);
+}
+
+.info-card-content {
+  position: relative;
+  z-index: 3;
+  padding: 40px 30px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.info-card-content h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.info-card-content p {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 300px;
+  margin-bottom: 5px;
+  font-weight: 300;
+}
+
+/* Button with existing sliding transition */
+.info-btn {
+  text-decoration: none;
+  padding: 12px 30px;
+  background: white;
+  color: black;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: color 0.4s ease-in-out;
+  border: 1px solid white;
+}
+
+.info-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: #1a2332;
+  z-index: -1;
+  transition: width 0.4s ease-in-out;
+}
+
+.info-btn:hover {
+  color: white;
+}
+
+.info-btn:hover::before {
+  width: 100%;
+}
+
+/* Responsive adjustment */
+@media (max-width: 1024px) {
+  .info-cards {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+/*info section ends here */
+
+/* video section start  */
+.video-section {
+  padding: 60px 40px;
+  background-color: #fff;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 4px; /* Subtle rounding as per image */
+}
+
+.video-thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.video-card:hover .video-thumbnail img {
+  transform: scale(1.08); /* Zoom effect requested earlier */
+}
+
+/* Navy Bottom Bar */
+.video-info {
+  background-color: #1a2332; /* Deep Navy from user reference */
+  padding: 25px 20px;
+  text-align: center;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-info h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.video-info p {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  opacity: 0.8;
+  margin-bottom: 10px;
+}
+
+/* Play Button Styling */
+.play-link {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.play-btn {
+  width: 40px;
+  height: 40px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.play-btn i {
+  color: #1a2332;
+  font-size: 14px;
+  margin-left: 3px; /* Centers the triangle visually */
+}
+
+.play-link:hover .play-btn {
+  transform: scale(1.15);
+}
+
+/* Subscribe Button with Sliding Transition */
+.subscribe-container {
+  display: flex;
+  justify-content: center;
+}
+
+.subscribe-btn {
+  text-decoration: none;
+  padding: 15px 40px;
+  border: 1px solid #1a2332;
+  background: #1a2332;
+  color: white;
+  font-family: 'Oswald', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: color 0.4s ease-in-out;
+}
+
+.subscribe-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: white; /* Slides white over navy */
+  z-index: -1;
+  transition: width 0.4s ease-in-out;
+}
+
+.subscribe-btn:hover {
+  color: #1a2332;
+}
+
+.subscribe-btn:hover::before {
+  width: 100%;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* video section ends here  */
+
+/* BRAND SHOWCASE SECTION STARTS HERE  */
+.brand-showcase {
+  padding: 80px 40px;
+  background-color: #fff;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.showcase-container {
+  display: flex;
+  height: 500px;/* Reduced from 500px */
+  width: 900px;
+  margin:0 auto 40px auto;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.showcase-image {
+  flex: 1.5; /* Takes more space */
+  overflow: hidden;
+}
+
+.showcase-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.showcase-info {
+  flex: 1;
+  background-color: #1a2332;
+  color: white;
+  padding: 40px; /* Reduced from 60px for a more compact look */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px; /* Slightly tighter spacing between title/text */
+}
+
+.showcase-info h2 {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 3px;
+  font-size: 24px; /* Slightly smaller font to match the shorter height */
+}
+
+.showcase-info p {
+  font-size: 13px; /* Slightly smaller text for better fit */
+  line-height: 1.6;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+/* Tab Navigation Styling */
+.brand-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  border-top: 1px solid #eee;
+  padding-top: 30px;
+}
+
+.tab-item {
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  color: #888;
+  position: relative;
+  transition: color 0.3s ease;
+  padding-bottom: 5px;
+}
+
+.tab-item:hover, .tab-item.active {
+  color: #1a2332;
+}
+
+/* Underline for active brand */
+.tab-item::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #1a2332;
+  transition: width 0.3s ease;
+}
+
+.tab-item.active::after {
+  width: 100%;
+}
+
+/* The Button with your signature sliding effect */
+.brand-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 12px 30px;
+  background: white;
+  color: #1a2332;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-top: 10px;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: color 0.4s ease-in-out;
+}
+
+.brand-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: #000; /* Darker slide for contrast */
+  z-index: -1;
+  transition: width 0.4s ease-in-out;
+}
+
+.brand-btn:hover { color: white; }
+.brand-btn:hover::before { width: 100%; }
+/* BRAND SHOWCASE ENDS HERE */
+/* story section  */
+.story-section {
+  padding: 60px 0;
+  background-color: #fff;
+}
+
+.story-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.story-header h2 {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 4px;
+  font-size: 24px;
+  color: #1a2332;
+}
+
+.story-container {
+  display: flex;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.story-image {
+  flex: 1.2;
+  z-index: 1;
+}
+
+.story-image img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.story-text-box {
+  flex: 1;
+  background-color: #1a2332; /* Brand Navy */
+  color: white;
+  padding: 60px;
+  z-index: 2;
+  box-shadow: 10px 10px 30px rgba(0,0,0,0.1);
+}
+
+.story-text-box h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 26px;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.story-text-box p {
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+/* Overlap Logic */
+
+/* Image on Right, Text on Left Overlapping */
+.layout-right .story-text-box {
+  margin-right: -100px; /* Pulls image under the text */
+}
+
+/* Image on Left, Text on Right Overlapping */
+.layout-left .story-text-box {
+  margin-left: -100px; /* Pulls image under the text */
+}
+
+/* Mobile Fix */
+@media (max-width: 900px) {
+  .story-container {
+    flex-direction: column !important;
+    padding: 0 20px;
+  }
+  
+  .story-text-box {
+    margin: 0 !important;
+    width: 100%;
+    order: 2;
+    padding: 40px 30px;
+  }
+  
+  .story-image {
+    width: 100%;
+    order: 1;
+  }
+  
+  .story-image img {
+    height: 350px;
+  }
+}
+/* story section ends  */
+/* Testimonial Starts here  */
+/* Testimonials Layout */
+.testimonials {
+  padding: 80px 40px;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  letter-spacing: 1px;
+  margin-bottom: 50px;
+  color: #1a2332;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columns for desktop */
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+}
+
+/* Individual Card Styling */
+.testimonial-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.4s ease; /* Smooth transition for background and text */
+  cursor: pointer;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.avatar.emoji {
+  background: #fffbe6;
+  font-size: 35px;
+}
+
+.stars {
+  color: #ffc107; /* Gold color */
+  font-size: 14px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  display: block; /* Ensures they occupy space */
+}
+.testimonial-card:hover .stars {
+  color: #ffc107;
+}
+
+.review-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 20px;
+  height: 80px; /* Maintains uniform card height */
+  overflow: hidden;
+}
+
+.show-more {
+  color: #1a2332;
+  font-weight: bold;
+  text-decoration: underline;
+  margin-left: 5px;
+}
+
+.reviewer-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: #1a2332;
+}
+
+.review-date {
+  font-size: 11px;
+  color: #999;
+}
+
+.testimonial-card:hover {
+  background-color: #1a2332;
+  transform: translateY(-10px);
+}
+.testimonial-card:hover .review-text,
+.testimonial-card:hover .reviewer-name,
+.testimonial-card:hover .review-date,
+.testimonial-card:hover .show-more {
+  color: #ffffff !important;
+}
+
+/* Read All Button */
+.read-all-btn {
+  padding: 12px 30px;
+  border: 1px solid #ddd;
+  background: white;
+  font-family: 'Oswald', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.read-all-btn:hover {
+  background: #1a2332;
+  color: white;
+  border-color: #1a2332;
+}
+
+/* Floating Boutique Button (Bottom Left) */
+.floating-boutique-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background-color: #1a2332;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Responsive Scaling */
+@media (max-width: 1024px) {
+  .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .testimonial-grid { grid-template-columns: 1fr; }
+}
+/* Testimonial Ends here  */
+
+/* Features Bar Layout */
+.features-bar {
+  background-color: #f4f4f4; /* Light grey background from image */
+  padding: 60px 20px;
+  border-top: 1px solid #eee;
+}
+
+.features-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 30px;
+}
+
+/* Individual Feature Item */
+.feature-item {
+  text-align: center;
+  flex: 1;
+}
+
+.feature-icon {
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+.feature-item h4 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px; /* Matching your nav style */
+  color: #1a2332;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.feature-item p {
+  font-size: 13px;
+  color: #666;
+  font-weight: 300;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .features-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .features-bar {
+    padding: 40px 20px;
+  }
+}
+
+/* Policy Section Styling */
+.policy-section {
+  padding: 80px 20px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.policy-section h2 {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 5px;
+  font-size: 26px;
+  margin-bottom: 50px;
+  color: #1a2332;
+}
+
+.policy-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.policy-item:first-of-type {
+  border-top: 1px solid #e0e0e0;
+}
+
+.policy-item span {
+  font-size: 15px;
+  font-weight: 400;
+  color: #333;
+}
+
+.policy-item i {
+  font-size: 14px;
+  color: #999;
+}
+
+/* Policy Container Fixes */
+.policy-item {
+  display: block; /* Changed from flex to allow content to sit below title */
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.policy-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+}
+
+/* Hidden Content Area */
+.policy-content {
+  max-height: 0; /* Hidden by default */
+  opacity: 0;
+  transition: all 0.4s ease-in-out;
+  padding-bottom: 0;
+}
+
+.policy-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+/* Active State (When clicked) */
+.policy-item.active .policy-content {
+  max-height: 500px; /* Large enough to fit text */
+  opacity: 1;
+  padding-bottom: 30px;
+}
+
+/* Icon Rotation/Change effect */
+.policy-item.active .fa-plus {
+  transform: rotate(45deg); /* Simple trick to turn + into x, or we can swap icons in JS */
+  color: #1a2332;
+}
+
+/* Footer Styling */
+.main-footer {
+  background-color: #fff;
+  padding: 80px 40px 100px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+.footer-column h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  margin-bottom: 25px;
+  color: #1a2332;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column ul li {
+  margin-bottom: 12px;
+}
+
+.footer-column ul li a, 
+.footer-column p {
+  text-decoration: none;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.6;
+  transition: color 0.2s;
+}
+
+.footer-column ul li a:hover {
+  color: #1a2332;
+}
+
+/* Brand Column Specifics */
+.footer-logo {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #1a2332;
+}
+
+.brand-col p {
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+/* Currency Selector */
+.currency-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #f4f4f4;
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* Mobile Responsive Footer */
+@media (max-width: 900px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: left;
+    gap: 50px;
+  }
+}
